@@ -1,0 +1,18 @@
+{
+  "name": "Hyperlocal OS — Voice-First Commerce",
+  "short_name": "Hyperlocal OS",
+  "description": "Standalone, global, open-source Voice-First Hyperlocal Commerce OS with LTR/RTL support and AI Agent Skill.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

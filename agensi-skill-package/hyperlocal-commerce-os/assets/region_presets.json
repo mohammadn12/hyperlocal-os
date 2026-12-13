@@ -1,0 +1,74 @@
+{
+  "US": {
+    "region_code": "US",
+    "region_name": "Global USD",
+    "currency_code": "USD",
+    "currency_symbol": "$",
+    "tax_label": "Sales Tax",
+    "tax_rate": 0.08,
+    "distance_unit": "miles",
+    "weight_unit": "lb",
+    "direction": "ltr",
+    "default_language": "en"
+  },
+  "SA": {
+    "region_code": "SA",
+    "region_name": "Saudi Arabia",
+    "currency_code": "SAR",
+    "currency_symbol": "SAR",
+    "tax_label": "VAT",
+    "tax_rate": 0.15,
+    "distance_unit": "km",
+    "weight_unit": "kg",
+    "direction": "rtl",
+    "default_language": "ar"
+  },
+  "IN": {
+    "region_code": "IN",
+    "region_name": "India",
+    "currency_code": "INR",
+    "currency_symbol": "₹",
+    "tax_label": "GST",
+    "tax_rate": 0.05,
+    "distance_unit": "km",
+    "weight_unit": "kg",
+    "direction": "ltr",
+    "default_language": "en"
+  },
+  "GB": {
+    "region_code": "GB",
+    "region_name": "United Kingdom",
+    "currency_code": "GBP",
+    "currency_symbol": "£",
+    "tax_label": "VAT",
+    "tax_rate": 0.20,
+    "distance_unit": "miles",
+    "weight_unit": "kg",
+    "direction": "ltr",
+    "default_language": "en"
+  },
+  "EU": {
+    "region_code": "EU",
+    "region_name": "Europe",
+    "currency_code": "EUR",
+    "currency_symbol": "€",
+    "tax_label": "VAT",
+    "tax_rate": 0.19,
+    "distance_unit": "km",
+    "weight_unit": "kg",
+    "direction": "ltr",
+    "default_language": "en"
+  },
+  "AE": {
+    "region_code": "AE",
+    "region_name": "United Arab Emirates",
+    "currency_code": "AED",
+    "currency_symbol": "AED",
+    "tax_label": "VAT",
+    "tax_rate": 0.05,
+    "distance_unit": "km",
+    "weight_unit": "kg",
+    "direction": "rtl",
+    "default_language": "ar"
+  }
+}

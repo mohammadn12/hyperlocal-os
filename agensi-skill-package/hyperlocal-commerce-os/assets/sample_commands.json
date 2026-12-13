@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "supported_languages": ["en", "hi", "ar"],
+  "examples": [
+    {
+      "language": "en",
+      "direction": "ltr",
+      "intent": "add_item",
+      "transcript": "Add 5kg rice at 50",
+      "shop_id": 6,
+      "region_code": "US"
+    },
+    {
+      "language": "hi",
+      "direction": "ltr",
+      "intent": "add_item",
+      "transcript": "2 kilo aam 80 rupaye add karo",
+      "shop_id": 3,
+      "region_code": "IN"
+    },
+    {
+      "language": "ar",
+      "direction": "rtl",
+      "intent": "add_item",
+      "transcript": "أضف ٢ كيلو مانجو بـ ١٥ ريال",
+      "shop_id": 1,
+      "region_code": "SA"
+    },
+    {
+      "language": "hi",
+      "direction": "ltr",
+      "intent": "update_khata",
+      "transcript": "Ramesh ke khate me 250 likh do",
+      "shop_id": 3,
+      "region_code": "IN"
+    },
+    {
+      "language": "en",
+      "direction": "ltr",
+      "intent": "update_khata",
+      "transcript": "Add 100 credit for Ali",
+      "shop_id": 1,
+      "region_code": "SA"
+    },
+    {
+      "language": "ar",
+      "direction": "rtl",
+      "intent": "update_khata",
+      "transcript": "سجل 75 على حساب سارة",
+      "shop_id": 1,
+      "region_code": "SA"
+    },
+    {
+      "language": "en",
+      "direction": "ltr",
+      "intent": "search_shop",
+      "transcript": "Find fresh mangoes or salon near me",
+      "region_code": "SA"
+    },
+    {
+      "language": "en",
+      "direction": "ltr",
+      "intent": "toggle_shop",
+      "transcript": "Open shop",
+      "shop_id": 6,
+      "region_code": "US"
+    },
+    {
+      "language": "hi",
+      "direction": "ltr",
+      "intent": "toggle_shop",
+      "transcript": "Dukaan band karo",
+      "shop_id": 3,
+      "region_code": "IN"
+    },
+    {
+      "language": "ar",
+      "direction": "rtl",
+      "intent": "toggle_shop",
+      "transcript": "افتح المحل",
+      "shop_id": 1,
+      "region_code": "SA"
+    }
+  ]
+}

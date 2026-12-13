@@ -1,0 +1,80 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: hyperlocal-os-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hyperlocal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hyperlocal}
+      POSTGRES_DB: ${POSTGRES_DB:-hyperlocal_os}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hyperlocal} -d ${POSTGRES_DB:-hyperlocal_os}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hyperlocal-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: hyperlocal-os-backend
+    restart: unless-stopped
+    environment:
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: 8002
+      SECRET_KEY: ${SECRET_KEY:-hyperlocal-os-dev-webhook-secret}
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./backend:/app
+      - backend_data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - hyperlocal-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8002}
+    container_name: hyperlocal-os-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8002}
+    ports:
+      - "3002:3002"
+    depends_on:
+      - backend
+    networks:
+      - hyperlocal-net
+
+  # Optional local open-source LLM service (start with: docker compose --profile ai up)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: hyperlocal-os-ollama
+    profiles: ["ai"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - hyperlocal-net
+
+volumes:
+  postgres_data:
+  backend_data:
+  ollama_data:
+
+networks:
+  hyperlocal-net:
+    driver: bridge
