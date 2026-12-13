@@ -199,6 +199,11 @@ live_hub = LiveEventHub()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
+    # Auto-seed global demo data if database is empty (ideal for Render ephemeral free tier)
+    from database import SessionLocal
+    with SessionLocal() as db:
+        if db.query(Shop).count() == 0:
+            reset_and_seed()
     yield
 
 
